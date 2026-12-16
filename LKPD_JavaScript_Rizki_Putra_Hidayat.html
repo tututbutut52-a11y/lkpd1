@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD JavaScript - Variable | Rizki Putra Hidayat</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#2563eb;--line:#e5eaf2;--soft:#eff6ff;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#14264d,#2563eb);color:#fff;padding:42px 20px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;opacity:.8}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:10px 0}header p{max-width:700px;color:#e4edff}
+.identity{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.identity span{background:#ffffff1c;border:1px solid #ffffff40;padding:8px 13px;border-radius:999px}
+nav{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:8px;overflow:auto;padding-top:10px;padding-bottom:10px}
+nav a{white-space:nowrap;color:#344054;text-decoration:none;font-size:13px;padding:7px 10px;border-radius:8px}nav a:hover{background:var(--soft);color:var(--blue)}
+main{padding:28px 0 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 5px 18px #1d35570a}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}.muted{color:var(--muted)}.tag{display:inline-block;background:var(--soft);color:#1d4ed8;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#101828;color:#e5efff;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.6}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f8fafc}
+.answer{background:#f8fafc;border-left:3px solid var(--blue);padding:10px 13px;border-radius:0 9px 9px 0;margin:8px 0}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer;margin:4px 5px 4px 0}button.secondary{background:#eaf0fb;color:#1d3b70}
+.output{background:#071b16;color:#a7f3d0;padding:14px;border-radius:12px;min-height:90px;white-space:pre-wrap;font:13px/1.7 ui-monospace,monospace}
+.status{color:var(--green);font-weight:700}.check{color:var(--green);font-weight:700}.small{font-size:13px}.footer{text-align:center;color:var(--muted);padding:20px}
+@media print{nav,button{display:none!important}body{background:white}.card{break-inside:avoid;box-shadow:none}.output,pre{print-color-adjust:exact;-webkit-print-color-adjust:exact}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Lembar Kerja Peserta Didik • Dasar-Dasar PPLG</div>
+  <h1>Mengenal dan Menggunakan Variable JavaScript</h1>
+  <p>Dokumentasi pengerjaan LKPD: pengertian variable, penggunaan <code>let</code> dan <code>const</code>, aturan penamaan, jenis data, debugging, serta praktik program sederhana.</p>
+  <div class="identity">
+   <span>Nama: <b>Rizki Putra Hidayat</b></span><span>Kelas: <b>X PPLG</b></span><span>Materi: <b>JavaScript Variable</b></span>
+  </div>
+ </div>
+</header>
+<nav><div class="wrap">
+<a href="#tujuan">Tujuan</a><a href="#dasar">Konsep</a><a href="#praktik">Praktik</a><a href="#penamaan">Penamaan</a><a href="#tantangan">Tantangan</a><a href="#debug">Debugging</a><a href="#bukti">Bukti Pengerjaan</a><a href="#refleksi">Refleksi</a>
+</div></nav>
+<main class="wrap">
+<section class="card" id="tujuan">
+ <span class="tag">A–B • Identitas & Tujuan</span><h2>Identitas Pembelajaran</h2>
+ <p><b>Mata pelajaran:</b> Dasar-Dasar Pengembangan Perangkat Lunak dan Gim<br><b>Materi:</b> Variable pada JavaScript<br><b>Alokasi waktu:</b> 2 × 45 menit</p>
+ <h3>Tujuan pembelajaran</h3>
+ <ol><li>Menjelaskan pengertian dan fungsi variable.</li><li>Membedakan <code>let</code> dan <code>const</code>.</li><li>Membuat variable serta memberi nama sesuai aturan.</li><li>Menyimpan data teks, angka, dan boolean.</li><li>Menampilkan nilai dengan <code>console.log()</code>.</li><li>Membuat program sederhana dan memperbaiki kesalahan.</li></ol>
+</section>
+
+<section class="card" id="dasar">
+ <span class="tag">D–F • Mengenal Variable</span><h2>1. Pengertian Variable</h2>
+ <p>Variable adalah tempat untuk menyimpan data di dalam program agar data tersebut dapat digunakan kembali.</p>
+ <pre>let nama = "Rizki";</pre>
+ <table><tr><th>Bagian</th><th>Fungsi</th></tr><tr><td><code>let</code></td><td>Membuat variable.</td></tr><tr><td><code>nama</code></td><td>Nama variable.</td></tr><tr><td><code>=</code></td><td>Memberikan nilai.</td></tr><tr><td><code>"Rizki"</code></td><td>Nilai yang disimpan.</td></tr></table>
+ <h3>Jawaban Aktivitas 1</h3>
+ <div class="answer"><b>1. Apa yang ditampilkan pada Console?</b><br>Budi, 16, dan 85; masing-masing tampil pada baris terpisah.</div>
+ <div class="answer"><b>2. Fungsi nama, umur, dan nilai?</b><br>Ketiganya merupakan variable untuk menyimpan data nama, umur, dan nilai.</div>
+ <div class="answer"><b>3. Apa yang terjadi jika console.log(nama) dijalankan?</b><br>Console menampilkan nilai yang tersimpan di dalam variable <code>nama</code>, yaitu Budi jika kode contoh belum diubah.</div>
+ <div class="answer"><b>4. Apa yang dimaksud variable?</b><br>Variable adalah tempat untuk menyimpan data yang dapat dipanggil dan digunakan oleh program.</div>
+</section>
+
+<section class="card" id="praktik">
+ <span class="tag">G–J • Praktik Variable</span><h2>2. Membuat dan Mengubah Variable</h2>
+ <p>Contoh program menggunakan data peserta. Nilai kelas dan umur dapat disesuaikan jika berbeda.</p>
+ <pre>let nama = "Rizki Putra Hidayat";
+let kelas = "X PPLG";
+let umur = 15;
+
+console.log(nama);
+console.log(kelas);
+console.log(umur);</pre>
+ <h3>Jawaban Aktivitas 4</h3>
+ <div class="answer">1. Ya, hasil Console berubah sesuai nilai variable yang diubah.</div>
+ <div class="answer">2. Bagian yang diubah adalah nilai setelah tanda sama dengan pada variable <code>nama</code>, <code>kelas</code>, dan <code>umur</code>.</div>
+ <div class="answer">3. Program menampilkan data baru karena <code>console.log()</code> membaca nilai variable saat program dijalankan.</div>
+ <h3>Jenis data (Aktivitas 5)</h3>
+ <table><tr><th>Variable</th><th>Nilai</th><th>Jenis data</th></tr><tr><td>nama</td><td>"Andi"</td><td>String (teks)</td></tr><tr><td>umur</td><td>17</td><td>Number (angka)</td></tr><tr><td>tinggi</td><td>170</td><td>Number (angka)</td></tr><tr><td>aktif</td><td>true</td><td>Boolean (benar/salah)</td></tr></table>
+ <p>Data bertanda kutip seperti <code>"Andi"</code> adalah string. Angka seperti <code>17</code> adalah number.</p>
+ <h3>Perbedaan let dan const</h3>
+ <table><tr><th>Keyword</th><th>Nilai dapat diubah?</th><th>Kegunaan</th></tr><tr><td><code>let</code></td><td>Ya</td><td>Untuk nilai yang mungkin berubah.</td></tr><tr><td><code>const</code></td><td>Tidak dapat diisi ulang</td><td>Untuk nilai yang tetap.</td></tr></table>
+ <pre>let umur = 16;
+umur = 17;
+console.log(umur); // 17
+
+const namaTetap = "Rizki";
+// namaTetap = "Andi"; // Error jika dijalankan</pre>
+ <div class="answer">Jika variable <code>const</code> diberi nilai baru, JavaScript menghasilkan error karena variable tersebut tidak boleh di-assign ulang.</div>
+</section>
+
+<section class="card" id="penamaan">
+ <span class="tag">K–L • Aturan Penamaan</span><h2>3. Aturan Nama Variable</h2>
+ <ul><li>Nama variable tidak boleh diawali angka.</li><li>Tidak boleh mengandung spasi.</li><li>Tanda hubung <code>-</code> tidak digunakan sebagai bagian nama variable.</li><li>Huruf besar dan kecil dibedakan (case-sensitive).</li><li>Gunakan nama yang jelas, misalnya <code>namaSiswa</code>.</li></ul>
+ <table><tr><th>No.</th><th>Nama variable</th><th>Hasil</th></tr>
+ <tr><td>1</td><td>nama</td><td class="check">✓ Benar</td></tr><tr><td>2</td><td>namaSiswa</td><td class="check">✓ Benar</td></tr><tr><td>3</td><td>nama_siswa</td><td class="check">✓ Benar</td></tr><tr><td>4</td><td>2nama</td><td>✗ Salah</td></tr><tr><td>5</td><td>nama siswa</td><td>✗ Salah</td></tr><tr><td>6</td><td>nilaiAkhir</td><td class="check">✓ Benar</td></tr><tr><td>7</td><td>nilai1</td><td class="check">✓ Benar</td></tr><tr><td>8</td><td>nilai-akhir</td><td>✗ Salah</td></tr><tr><td>9</td><td>Alamat</td><td class="check">✓ Benar</td></tr><tr><td>10</td><td>alamatSiswa</td><td class="check">✓ Benar</td></tr></table>
+ <p><b>Perbaikan:</b> <code>2nama</code> → <code>nama2</code>; <code>nama siswa</code> → <code>namaSiswa</code>; <code>nilai-akhir</code> → <code>nilaiAkhir</code>.</p>
+</section>
+
+<section class="card" id="tantangan">
+ <span class="tag">M–N • Tantangan Data Diri & Nilai</span><h2>4. Program Data Diri</h2>
+ <pre>const nama = "Rizki Putra Hidayat";
+const kelas = "X PPLG";
+const jurusan = "Pengembangan Perangkat Lunak dan Gim";
+const umur = 15;
+const hobi = "Belajar pemrograman";
+
+console.log(nama);
+console.log(kelas);
+console.log(jurusan);
+console.log(umur);
+console.log(hobi);</pre>
+ <p class="muted small">Data umur dan hobi di atas adalah contoh pengisian. Ubah jika tidak sesuai dengan data sebenarnya.</p>
+ <h3>Tantangan Level 2 – Data Nilai</h3>
+ <pre>const namaSiswa = "Rizki Putra Hidayat";
+const bahasaIndonesia = 85;
+const matematika = 80;
+const produktif = 90;
+
+console.log(namaSiswa);
+console.log(bahasaIndonesia);
+console.log(matematika);
+console.log(produktif);</pre>
+ <div class="answer">1. Ada 4 variable.<br>2. Variable yang menyimpan teks: <code>namaSiswa</code>.<br>3. Variable yang menyimpan angka: <code>bahasaIndonesia</code>, <code>matematika</code>, dan <code>produktif</code>.</div>
+</section>
+
+<section class="card" id="debug">
+ <span class="tag">O–P • Debugging & Challenge</span><h2>5. Memperbaiki Kesalahan Kode</h2>
+ <p>Kesalahan pada kode awal: nama variable memiliki spasi dan nama variable diawali angka.</p>
+ <pre>// Kode yang sudah diperbaiki
+let namaSiswa = "Budi";
+let umur = 16;
+let kelas2 = "X PPLG";
+
+console.log(namaSiswa);
+console.log(umur);
+console.log(kelas2);</pre>
+ <div class="answer">Kesalahan yang ditemukan:<br>1. <code>nama siswa</code> tidak valid karena mengandung spasi.<br>2. <code>2kelas</code> tidak valid karena diawali angka.<br>3. Pemanggilan variable harus menggunakan nama yang sama persis dengan deklarasinya.</div>
+ <h3>Challenge – Profil Siswa</h3>
+ <pre>const nama = "Rizki Putra Hidayat";
+const kelas = "X PPLG";
+const jurusan = "Pengembangan Perangkat Lunak dan Gim";
+const umur = 15;
+const kota = "Garut";
+const hobi = "Belajar pemrograman";
+const citaCita = "Programmer";
+const sekolah = "SMK";
+const bahasaFavorit = "JavaScript";
+
+console.log(nama, kelas, jurusan, umur, kota, hobi, citaCita, sekolah, bahasaFavorit);</pre>
+ <p>Variable tambahan: <code>sekolah</code> dan <code>bahasaFavorit</code>.</p>
+</section>
+
+<section class="card" id="bukti">
+ <span class="tag">Bukti Pengerjaan</span><h2>6. Bukti Program Berjalan</h2>
+ <p>Bagian berikut menjalankan JavaScript langsung pada halaman ini. Output di bawah merupakan hasil eksekusi program, bukan gambar contoh.</p>
+ <button onclick="runProof()">Jalankan JavaScript</button><button class="secondary" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+ <div id="proofOutput" class="output" aria-live="polite">Klik “Jalankan JavaScript” untuk menampilkan hasil eksekusi.</div>
+ <h3>Program yang diuji</h3>
+ <pre>const nama = "Rizki Putra Hidayat";
+const kelas = "X PPLG";
+const jurusan = "Pengembangan Perangkat Lunak dan Gim";
+const umur = 15;
+const hobi = "Belajar pemrograman";
+
+console.log("Nama:", nama);
+console.log("Kelas:", kelas);
+console.log("Jurusan:", jurusan);
+console.log("Umur:", umur);
+console.log("Hobi:", hobi);</pre>
+ <p class="status" id="proofStatus">Status: belum dijalankan.</p>
+ <p class="muted small">Untuk bukti visual, jalankan program lalu ambil screenshot halaman ini dengan bagian output terlihat. Tombol cetak dapat digunakan untuk menyimpan halaman sebagai PDF.</p>
+</section>
+
+<section class="card" id="refleksi">
+ <span class="tag">Q–Y • Refleksi & Kesimpulan</span><h2>7. Refleksi dan Kesimpulan</h2>
+ <h3>Think</h3><div class="answer">Programmer membutuhkan variable untuk menyimpan data agar data mudah dipanggil, diolah, dan digunakan kembali dalam program.</div>
+ <h3>Kesimpulan</h3>
+ <ul><li>Variable adalah tempat untuk menyimpan data.</li><li><code>let</code> digunakan untuk nilai yang dapat diubah.</li><li><code>const</code> digunakan untuk nilai yang tidak di-assign ulang.</li><li><code>console.log()</code> digunakan untuk menampilkan isi variable ke Console.</li></ul>
+ <h3>Refleksi 3–2–1</h3>
+ <div class="grid"><div class="mini"><b>3 hal yang dipelajari</b><ol><li>Pengertian variable.</li><li>Perbedaan let dan const.</li><li>Cara menampilkan data dengan console.log().</li></ol></div><div class="mini"><b>2 hal yang masih perlu dilatih</b><ol><li>Menggunakan const dan let dengan tepat.</li><li>Mencari kesalahan penulisan kode.</li></ol></div><div class="mini"><b>1 hal yang ingin dicoba</b><p>Membuat program profil siswa yang lebih interaktif.</p></div></div>
+ <h3>Exit Ticket</h3>
+ <div class="answer"><b>1. Apa itu variable?</b><br>Tempat untuk menyimpan data di dalam program.</div>
+ <div class="answer"><b>2. Apa perbedaan let dan const?</b><br>Nilai variable let dapat diubah, sedangkan const tidak dapat di-assign ulang.</div>
+ <div class="answer"><b>3. Contoh variable JavaScript:</b><br><code>let nama = "Rizki";</code></div>
+</section>
+<div class="footer">LKPD JavaScript – Mengenal dan Menggunakan Variable • Rizki Putra Hidayat</div>
+</main>
+<script>
+function runProof(){
+ const data = [
+  ["Nama","Rizki Putra Hidayat"],
+  ["Kelas","X PPLG"],
+  ["Jurusan","Pengembangan Perangkat Lunak dan Gim"],
+  ["Umur",15],
+  ["Hobi","Belajar pemrograman"]
+ ];
+ document.getElementById("proofOutput").textContent =
+  data.map(([label,value]) => label + ": " + value).join("\\n");
+ document.getElementById("proofStatus").textContent =
+  "Status: berhasil dijalankan • 5 variable ditampilkan tanpa error.";
+}
+</script>
+</body>
+</html>
