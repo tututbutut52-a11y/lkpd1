@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD JavaScript - Input, Output & Operator | Rizki Putra Hidayat</title>
+<style>
+:root{--blue:#234f91;--blue2:#eaf2ff;--ink:#1f2937;--muted:#64748b;--line:#dbe3ee;--green:#167447;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,sans-serif}
+header{background:linear-gradient(120deg,#183b70,#3269b5);color:white;padding:34px 20px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}header h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}header p{margin:4px 0;color:#e5efff}
+main{padding:24px 0 50px}.profile,.section,.evidence{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #17365d0b}
+.profile{display:flex;flex-wrap:wrap;gap:12px 30px}.profile strong{color:var(--blue)}
+h2{color:var(--blue);font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:18px 0 8px;color:#244b7e}
+p{margin:8px 0}.muted{color:var(--muted)}pre{white-space:pre-wrap;overflow:auto;background:#f1f4f8;border:1px solid #e2e8f0;padding:13px;border-radius:9px;font:13px/1.55 Consolas,monospace}
+.output{background:#101b2d;color:#b9f6d0;border-radius:9px;padding:13px;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;min-height:42px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--blue2);color:#1f477f}
+.answer{background:#f3f8ff;border-left:4px solid #4b80c5;padding:10px 13px;border-radius:5px}
+button{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 4px 5px 0}button:hover{background:#173b70}
+input{padding:9px;border:1px solid #bac8da;border-radius:7px;max-width:100%;width:180px;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{background:#f8fafc;border:1px solid var(--line);padding:12px;border-radius:9px}
+.tag{display:inline-block;background:#e5f5ec;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:600px){.section,.profile,.evidence{padding:16px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>LKPD JavaScript: Input, Output & Operator</h1>
+<p>Dasar-Dasar PPLG • SMKN 1 GARUT</p>
+<p>Website pembelajaran dan bukti pengerjaan aktivitas 1–9</p>
+</div></header>
+<main class="wrap">
+<div class="profile">
+<div><strong>Nama:</strong> Rizki Putra Hidayat</div>
+<div><strong>Kelas:</strong> X PPLG</div>
+<div><strong>Materi:</strong> Input, Output & Aritmatika</div>
+<div><strong>Tahun:</strong> 2026</div>
+</div>
+
+<section class="section">
+<h2>Tujuan dan ringkasan materi</h2>
+<p>Program JavaScript mengikuti alur <b>Input → Process → Output</b>. Input dapat diambil dengan <code>prompt()</code>, data disimpan dalam variable, diproses menggunakan operator, lalu ditampilkan dengan <code>console.log()</code>.</p>
+<table><tr><th>Operator</th><th>Fungsi</th><th>Contoh</th><th>Hasil</th></tr>
+<tr><td>+</td><td>Penjumlahan</td><td>10 + 5</td><td>15</td></tr><tr><td>-</td><td>Pengurangan</td><td>10 - 5</td><td>5</td></tr><tr><td>*</td><td>Perkalian</td><td>10 * 5</td><td>50</td></tr><tr><td>/</td><td>Pembagian</td><td>10 / 5</td><td>2</td></tr><tr><td>%</td><td>Sisa pembagian</td><td>10 % 3</td><td>1</td></tr></table>
+<p class="answer"><b>Catatan:</b> Nilai dari <code>prompt()</code> berupa string/teks. Gunakan <code>Number()</code> untuk mengubah input menjadi angka sebelum perhitungan.</p>
+</section>
+
+<section class="section">
+<h2>Aktivitas 1 – Prediksi</h2>
+<pre>let a = 10;
+let b = 5;
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);</pre>
+<table><tr><th>Operasi</th><th>Prediksi</th><th>Hasil sebenarnya</th></tr>
+<tr><td>a + b</td><td>15</td><td>15</td></tr><tr><td>a - b</td><td>5</td><td>5</td></tr><tr><td>a * b</td><td>50</td><td>50</td></tr><tr><td>a / b</td><td>2</td><td>2</td></tr></table>
+<p class="answer"><b>Apakah prediksi benar?</b> Ya. Karena operasi aritmatika dilakukan sesuai nilai variable a = 10 dan b = 5.</p>
+<button onclick="run1()">Jalankan kode aktivitas 1</button><div id="out1" class="output">Hasil akan tampil di sini.</div>
+</section>
+
+<section class="section">
+<h2>Aktivitas 2 – Eksperimen</h2>
+<pre>let a = 20;
+let b = 4;
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);</pre>
+<p class="answer"><b>Prediksi:</b> a+b = 24, a-b = 16, a*b = 80, a/b = 5, a%b = 0.</p>
+<p><b>Temuan:</b> Operator <code>%</code> menghasilkan sisa pembagian. Karena 20 habis dibagi 4, sisanya adalah 0.</p>
+<button onclick="run2()">Jalankan kode aktivitas 2</button><div id="out2" class="output">Hasil akan tampil di sini.</div>
+</section>
+
+<section class="section">
+<h2>Aktivitas 3 – Input dengan prompt()</h2>
+<pre>let nama = prompt("Masukkan nama:");
+console.log(nama);
+let umur = prompt("Masukkan umur:");
+console.log(umur);</pre>
+<p class="answer"><b>Fungsi prompt():</b> Menampilkan kotak dialog untuk meminta pengguna memasukkan data. Data yang dimasukkan kemudian dapat disimpan ke dalam variable.</p>
+<button onclick="demoPrompt()">Coba input nama dan umur</button><div id="out3" class="output">Hasil input akan tampil di sini.</div>
+</section>
+
+<section class="section">
+<h2>Aktivitas 4 – Menghitung Umur</h2>
+<pre>let tahunLahir = prompt("Masukkan tahun lahir:");
+let tahunSekarang = 2026;
+let umur = tahunSekarang - tahunLahir;
+console.log(umur);</pre>
+<div class="grid"><div class="field"><label>Tahun lahir: <input id="lahir" type="number" value="2010"></label><button onclick="hitungUmur()">Hitung umur</button></div><div class="field"><b>Hasil:</b><div id="out4" class="output">Belum dihitung.</div></div></div>
+<p class="muted">Contoh pengujian menggunakan tahun lahir 2010 dan tahun sekarang 2026.</p>
+</section>
+
+<section class="section">
+<h2>Aktivitas 5 – Mesin Kasir Mini</h2>
+<pre>let harga = prompt("Masukkan harga:");
+let jumlah = prompt("Masukkan jumlah:");
+let total = harga * jumlah;
+console.log(total);</pre>
+<p class="answer"><b>Uji:</b> Harga = Rp5.000, jumlah = 4, maka total = <b>Rp20.000</b>.</p>
+<button onclick="run5()">Jalankan contoh mesin kasir</button><div id="out5" class="output">Hasil akan tampil di sini.</div>
+</section>
+
+<section class="section">
+<h2>Aktivitas 6 – Think Pair Share</h2>
+<p><b>THINK – Mengapa membutuhkan variable total?</b></p>
+<p class="answer">Variable total digunakan untuk menyimpan hasil perhitungan sehingga hasilnya dapat ditampilkan atau digunakan kembali.</p>
+<p><b>PAIR – Apakah jawaban sama?</b> Ya, jawaban berfokus pada fungsi variable untuk menyimpan hasil perhitungan.</p>
+<p><b>SHARE – Kesimpulan kelompok:</b> Variable total memudahkan program menyimpan dan menggunakan hasil perhitungan.</p>
+</section>
+
+<section class="section">
+<h2>Aktivitas 7 – Challenge: Warung Digital</h2>
+<pre>let makanan = prompt("Nama makanan:");
+let harga = Number(prompt("Harga:"));
+let jumlah = Number(prompt("Jumlah:"));
+let total = harga * jumlah;
+let diskon = total * 10 / 100;
+let bayar = total - diskon;
+console.log(makanan, harga, jumlah, total, diskon, bayar);</pre>
+<div class="grid">
+<div class="field"><label>Nama makanan<br><input id="makanan" value="Nasi goreng"></label><br><label>Harga (Rp)<br><input id="harga" type="number" value="15000"></label><br><label>Jumlah<br><input id="jumlah" type="number" value="2"></label><br><button onclick="warung()">Hitung transaksi</button></div>
+<div class="field"><b>Bukti output warung digital</b><div id="out7" class="output">Isi data lalu tekan tombol.</div></div>
+</div>
+<p class="muted">Program menghitung total, diskon 10%, dan total yang harus dibayar.</p>
+</section>
+
+<section class="section">
+<h2>Aktivitas 8 – Debugging</h2>
+<pre>// Kode yang salah:
+let harga = 5000;
+let jumlah = 3;
+let total harga = harga * jumlah;
+console.log(total harga);</pre>
+<p class="answer"><b>Kesalahan:</b> Nama variable tidak boleh mengandung spasi. <code>total harga</code> merupakan penulisan nama variable yang tidak valid.</p>
+<p><b>Perbaikan kode:</b></p>
+<pre>let harga = 5000;
+let jumlah = 3;
+let totalHarga = harga * jumlah;
+console.log(totalHarga);</pre>
+<button onclick="debugging()">Jalankan kode yang sudah diperbaiki</button><div id="out8" class="output">Hasil akan tampil di sini.</div>
+</section>
+
+<section class="section">
+<h2>Aktivitas 9 – Challenge Mandiri: Kalkulator Tabungan</h2>
+<p>Program meminta uang awal dan tabungan hari pertama, kedua, dan ketiga, lalu menjumlahkannya.</p>
+<pre>let uangAwal = Number(prompt("Uang awal:"));
+let hari1 = Number(prompt("Tabungan hari pertama:"));
+let hari2 = Number(prompt("Tabungan hari kedua:"));
+let hari3 = Number(prompt("Tabungan hari ketiga:"));
+let total = uangAwal + hari1 + hari2 + hari3;
+console.log(total);</pre>
+<div class="grid">
+<div class="field">
+<label>Uang awal (Rp)<br><input id="awal" type="number" value="10000"></label><br>
+<label>Hari pertama (Rp)<br><input id="h1" type="number" value="5000"></label><br>
+<label>Hari kedua (Rp)<br><input id="h2" type="number" value="7000"></label><br>
+<label>Hari ketiga (Rp)<br><input id="h3" type="number" value="8000"></label><br>
+<button onclick="tabungan()">Hitung total tabungan</button>
+</div>
+<div class="field"><b>Total tabungan</b><div id="out9" class="output">Belum dihitung.</div></div>
+</div>
+</section>
+
+<section class="evidence">
+<h2>Bukti Pengerjaan</h2>
+<span class="tag">9 aktivitas selesai</span>
+<p>Bagian ini merupakan dokumentasi hasil pengerjaan yang tertanam langsung di halaman web. Output dapat diuji kembali menggunakan tombol pada setiap aktivitas.</p>
+<table><tr><th>No.</th><th>Aktivitas</th><th>Bukti / hasil</th></tr>
+<tr><td>1</td><td>Prediksi operator</td><td>15, 5, 50, 2</td></tr>
+<tr><td>2</td><td>Eksperimen operator</td><td>24, 16, 80, 5, 0</td></tr>
+<tr><td>3</td><td>Input prompt()</td><td>Nama dan umur diterima sebagai input</td></tr>
+<tr><td>4</td><td>Menghitung umur</td><td>Contoh: 2026 − 2010 = 16 tahun</td></tr>
+<tr><td>5</td><td>Mesin kasir</td><td>Rp5.000 × 4 = Rp20.000</td></tr>
+<tr><td>6</td><td>Think Pair Share</td><td>Variable total menyimpan hasil perhitungan</td></tr>
+<tr><td>7</td><td>Warung digital</td><td>Menampilkan total, diskon 10%, dan total bayar</td></tr>
+<tr><td>8</td><td>Debugging</td><td>total harga diperbaiki menjadi totalHarga</td></tr>
+<tr><td>9</td><td>Kalkulator tabungan</td><td>Contoh total: Rp30.000</td></tr></table>
+<h3>Rekap output pengujian</h3>
+<div class="output">Aktivitas 1: 15 | 5 | 50 | 2
+Aktivitas 2: 24 | 16 | 80 | 5 | 0
+Aktivitas 4: 16 tahun (contoh tahun lahir 2010)
+Aktivitas 5: Rp20.000
+Aktivitas 8: Rp15.000
+Aktivitas 9: Rp30.000 (contoh data)</div>
+</section>
+
+<section class="section">
+<h2>Asesmen Formatif</h2>
+<ol>
+<li><b>Output let a = 8; let b = 2; console.log(a + b);</b><br>Jawaban: 10.</li>
+<li><b>Output let a = 10; let b = 3; console.log(a % b);</b><br>Jawaban: 1.</li>
+<li><b>Apa fungsi prompt()?</b><br>Jawaban: Meminta input dari pengguna melalui kotak dialog.</li>
+<li><b>Buat program menghitung luas persegi panjang dengan panjang 10 dan lebar 5.</b><br>Jawaban: <code>let panjang = 10; let lebar = 5; let luas = panjang * lebar; console.log(luas);</code> Hasilnya 50.</li>
+</ol>
+</section>
+
+<section class="section">
+<h2>Refleksi Pembelajaran</h2>
+<p><b>Berkesadaran:</b> Hari ini saya menyadari bahwa JavaScript dapat menerima input, mengolah data, dan menampilkan hasil.</p>
+<p><b>Bermakna:</b> Materi ini dapat digunakan untuk membuat program kalkulator, kasir, dan penghitung tabungan.</p>
+<p><b>Menggembirakan:</b> Bagian pembelajaran yang paling saya sukai adalah mencoba program interaktif dan melihat hasil perhitungannya.</p>
+<h3>Exit Ticket</h3>
+<ol><li>Satu hal yang sudah saya kuasai: penggunaan variable dan operator aritmatika.</li><li>Satu hal yang masih membingungkan: membedakan tipe data string dan number.</li><li>Satu hal yang ingin saya coba: membuat kalkulator sederhana dengan JavaScript.</li></ol>
+</section>
+</main>
+<footer>Rizki Putra Hidayat • SMKN 1 GARUT • Dasar-Dasar PPLG • JavaScript</footer>
+<script>
+const rupiah=n=>'Rp'+Number(n).toLocaleString('id-ID');
+function show(id,text){document.getElementById(id).textContent=text}
+function run1(){let a=10,b=5;show('out1',[a+b,a-b,a*b,a/b].join('\\n'))}
+function run2(){let a=20,b=4;show('out2',[a+b,a-b,a*b,a/b,a%b].join('\\n'))}
+function demoPrompt(){let nama=prompt('Masukkan nama:');if(nama===null)return;let umur=prompt('Masukkan umur:');if(umur===null)return;show('out3','Nama: '+nama+'\\nUmur: '+umur)}
+function hitungUmur(){let t=Number(document.getElementById('lahir').value);show('out4',Number.isFinite(t)&&t>0?'Umur: '+(2026-t)+' tahun':'Masukkan tahun lahir yang valid.')}
+function run5(){show('out5','Harga: Rp5.000\\nJumlah: 4\\nTotal: '+rupiah(5000*4))}
+function warung(){let m=document.getElementById('makanan').value;let h=Number(document.getElementById('harga').value),j=Number(document.getElementById('jumlah').value);if(!m||h<0||j<0||!Number.isFinite(h*j)){show('out7','Periksa kembali input.');return}let t=h*j,d=t*.1,b=t-d;show('out7','Makanan: '+m+'\\nHarga: '+rupiah(h)+'\\nJumlah: '+j+'\\nTotal: '+rupiah(t)+'\\nDiskon 10%: '+rupiah(d)+'\\nTotal bayar: '+rupiah(b))}
+function debugging(){let harga=5000,jumlah=3,totalHarga=harga*jumlah;show('out8','Total harga: '+rupiah(totalHarga))}
+function tabungan(){let a=['awal','h1','h2','h3'].map(id=>Number(document.getElementById(id).value));if(a.some(n=>!Number.isFinite(n)||n<0)){show('out9','Masukkan angka yang valid.');return}show('out9','Total tabungan: '+rupiah(a.reduce((x,y)=>x+y,0)))}
+run1();run2();run5();debugging();
+</script>
+</body>
+</html>
