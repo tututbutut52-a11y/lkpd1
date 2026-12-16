@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD JavaScript - String, Number, dan Konversi Data</title>
+<style>
+:root{--blue:#1769aa;--light:#eaf4fc;--ink:#1d2939;--muted:#667085;--line:#d8e0e8;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.6 Arial,sans-serif}
+header{background:linear-gradient(135deg,#123e68,#1976b9);color:#fff;padding:34px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#e3f1ff}
+main{max-width:980px;margin:24px auto;padding:0 16px 40px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #15283b0a}
+h2{font-size:19px;color:#145b91;margin:0 0 12px;border-bottom:2px solid var(--light);padding-bottom:8px}
+h3{font-size:16px;margin:16px 0 8px}.identity{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.identity div,.answer{background:#f7faff;border:1px solid var(--line);border-radius:8px;padding:10px}
+code,pre{font-family:Consolas,monospace}pre{white-space:pre-wrap;background:#17212e;color:#e9f2ff;padding:15px;border-radius:9px;overflow:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#e3f1fc}
+.answer{margin:8px 0}.evidence{border:1px solid #b8dfc9;background:#f0fbf4;border-radius:10px;padding:13px;margin:10px 0}
+.evidence strong{color:var(--green)}.tag{display:inline-block;background:#dff3e7;color:#176b3d;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:bold}
+button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:#0e4e82}.output{background:#101b27;color:#b8f5c8;padding:12px;border-radius:8px;min-height:44px;white-space:pre-wrap}
+input{padding:9px;border:1px solid #b9c6d3;border-radius:7px;width:120px;max-width:100%}
+.small{color:var(--muted);font-size:13px}.reflection li{margin:5px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.card{padding:16px}th,td{font-size:13px;padding:7px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LEMBAR KERJA PESERTA DIDIK</h1>
+  <p>JavaScript — String, Number, dan Konversi Data</p>
+</header>
+<main>
+<section class="card">
+  <h2>Identitas Peserta Didik</h2>
+  <div class="identity">
+    <div><b>Satuan Pendidikan</b><br>SMKN 1 GARUT</div>
+    <div><b>Mata Pelajaran</b><br>Dasar-Dasar Pengembangan Perangkat Lunak dan Gim</div>
+    <div><b>Kelas / Jurusan</b><br>X PPLG</div>
+    <div><b>Nama</b><br>Rizki Putra Hidayat</div>
+    <div><b>Kelas / No. Absen</b><br>X PPLG / 26</div>
+    <div><b>Tanggal</b><br>16 Desember 2026</div>
+  </div>
+</section>
+
+<section class="card">
+<h2>A. Tujuan Pembelajaran</h2>
+<p>Setelah mengerjakan LKPD ini, saya dapat membedakan String dan Number, memahami bahwa <code>prompt()</code> menghasilkan String, menggunakan <code>Number()</code> dan <code>String()</code>, menganalisis kesalahan tipe data, serta membuat program input dan perhitungan sederhana.</p>
+</section>
+
+<section class="card">
+<h2>B. Petunjuk Kerja</h2>
+<ol><li>Membaca instruksi dan memprediksi hasil program.</li><li>Menjalankan kode JavaScript.</li><li>Mengamati hasil yang muncul.</li><li>Mencatat hasil dan kesimpulan.</li><li>Menyimpan file pengerjaan.</li></ol>
+</section>
+
+<section class="card">
+<h2>C. Aktivitas 1 — Eksperimen 10 + 20</h2>
+<pre>let a = "10";
+let b = "20";
+console.log(a + b);</pre>
+<div class="answer"><b>Prediksi output:</b> 1020</div>
+<div class="answer"><b>Mengapa hasil tersebut terjadi?</b><br>Karena a dan b bertipe String. Operator + menggabungkan kedua teks, bukan menjumlahkan angka.</div>
+<div class="answer"><b>Apakah a dan b bertipe Number?</b><br>Tidak. Keduanya bertipe String karena nilainya ditulis di dalam tanda kutip.</div>
+<h3>Uji program</h3>
+<button onclick="runConcat()">Jalankan kode</button>
+<div id="concatOut" class="output">Klik tombol untuk melihat hasil program.</div>
+<div class="evidence"><span class="tag">Bukti pengerjaan 1</span><br><strong>Hasil pengujian:</strong> Output yang tampil adalah <code>1020</code>. Prediksi benar karena dua String digabungkan.</div>
+</section>
+
+<section class="card">
+<h2>D. Aktivitas 2 — Menemukan Tipe Data</h2>
+<pre>let nama = "Asep";
+let umur = 16;
+console.log(typeof nama);
+console.log(typeof umur);</pre>
+<table><tr><th>Variabel</th><th>Prediksi</th><th>Hasil typeof</th><th>Kesimpulan</th></tr>
+<tr><td>nama</td><td>String</td><td>string</td><td>Berisi teks "Asep".</td></tr>
+<tr><td>umur</td><td>Number</td><td>number</td><td>Berisi angka 16.</td></tr></table>
+<button onclick="runType()">Jalankan kode</button>
+<div id="typeOut" class="output">Klik tombol untuk melihat hasil program.</div>
+<div class="evidence"><span class="tag">Bukti pengerjaan 2</span><br><strong>Hasil pengujian:</strong> <code>typeof nama</code> menghasilkan <code>string</code>, sedangkan <code>typeof umur</code> menghasilkan <code>number</code>.</div>
+<div class="answer"><b>Temuan: Apa perbedaan String dan Number?</b><br>String digunakan untuk menyimpan teks atau karakter, sedangkan Number digunakan untuk menyimpan nilai angka yang dapat dihitung.</div>
+</section>
+
+<section class="card">
+<h2>E. Aktivitas 3 — Konversi String Menjadi Number</h2>
+<pre>let a = "10";
+let b = "20";
+let hasil = Number(a) + Number(b);
+console.log(hasil);</pre>
+<div class="answer"><b>Catatan hasil program:</b> 30</div>
+<button onclick="runConvert()">Jalankan kode</button>
+<div id="convertOut" class="output">Klik tombol untuk melihat hasil program.</div>
+<div class="evidence"><span class="tag">Bukti pengerjaan 3</span><br><strong>Hasil pengujian:</strong> Kedua String diubah menjadi Number, kemudian dijumlahkan. Output adalah <code>30</code>.</div>
+</section>
+
+<section class="card">
+<h2>F. Aktivitas 4 — Program Kasir Sederhana</h2>
+<p>Program meminta harga dan jumlah barang, mengubah input menjadi Number, lalu menghitung total belanja.</p>
+<pre>let harga = Number(prompt("Masukkan harga: "));
+let jumlah = Number(prompt("Masukkan jumlah: "));
+let total = harga * jumlah;
+console.log("Total belanja = " + total);</pre>
+<h3>Input uji</h3>
+<label>Harga (Rp) <input id="harga" type="number" value="15000" min="0"></label>
+<label>Jumlah <input id="jumlah" type="number" value="3" min="0"></label>
+<button onclick="runCashier()">Hitung total</button>
+<div id="cashOut" class="output">Contoh hasil akan muncul di sini.</div>
+<table><tr><th>Input Uji</th><th>Nilai</th></tr><tr><td>Harga</td><td>Rp15.000</td></tr><tr><td>Jumlah</td><td>3</td></tr><tr><td>Total seharusnya</td><td>Rp45.000</td></tr><tr><td>Total program</td><td>Rp45.000</td></tr></table>
+<div class="evidence"><span class="tag">Bukti pengerjaan 4</span><br><strong>Hasil pengujian:</strong> Harga Rp15.000 × 3 barang = Rp45.000. Hasil program sesuai dengan perhitungan.</div>
+</section>
+
+<section class="card">
+<h2>G. Tantangan — Program Hitung Nilai</h2>
+<pre>let tugas = Number(prompt("Masukkan nilai tugas: "));
+let uts = Number(prompt("Masukkan nilai UTS: "));
+let uas = Number(prompt("Masukkan nilai UAS: "));
+let rataRata = (tugas + uts + uas) / 3;
+console.log("Rata-rata nilai = " + rataRata);</pre>
+<b>Algoritma saya:</b>
+<ol><li>Meminta pengguna memasukkan nilai tugas, UTS, dan UAS.</li><li>Mengubah setiap input menjadi Number menggunakan <code>Number()</code>.</li><li>Menjumlahkan ketiga nilai.</li><li>Membagi jumlah nilai dengan 3, lalu menampilkan rata-ratanya.</li></ol>
+<h3>Uji program</h3>
+<label>Tugas <input id="tugas" type="number" value="80"></label>
+<label>UTS <input id="uts" type="number" value="85"></label>
+<label>UAS <input id="uas" type="number" value="90"></label>
+<button onclick="runAverage()">Hitung rata-rata</button>
+<div id="avgOut" class="output">Contoh hasil akan muncul di sini.</div>
+<div class="evidence"><span class="tag">Bukti pengerjaan 5</span><br><strong>Hasil pengujian contoh:</strong> Nilai tugas 80, UTS 85, dan UAS 90 menghasilkan rata-rata 85.</div>
+</section>
+
+<section class="card">
+<h2>H. Think — Pair — Share</h2>
+<div class="answer"><b>1. Mengapa prompt() perlu dikonversi jika hasilnya ingin dihitung?</b><br>Karena <code>prompt()</code> menghasilkan String. Agar input diproses sebagai angka dalam perhitungan, nilainya perlu diubah menggunakan <code>Number()</code>.</div>
+<div class="answer"><b>2. Apa perbedaan "10" dengan 10?</b><br><code>"10"</code> adalah String atau teks, sedangkan <code>10</code> adalah Number atau angka.</div>
+<div class="answer"><b>3. Apa yang terjadi jika lupa Number()?</b><br>Input dari prompt tetap berupa String. Operator + dapat menggabungkan teks, sehingga hasilnya tidak sesuai dengan penjumlahan angka.</div>
+<div class="answer"><b>Pair: Bandingkan jawaban dengan teman. Apakah sama? Mengapa bisa berbeda?</b><br>Jawaban bisa sama atau berbeda dalam cara penyampaian, tetapi inti jawabannya seharusnya sama karena berdasarkan cara kerja tipe data JavaScript.</div>
+<div class="answer"><b>Share: Satu temuan penting untuk disampaikan kepada kelas.</b><br>Input dari <code>prompt()</code> harus dikonversi menjadi Number terlebih dahulu jika akan digunakan untuk perhitungan matematika.</div>
+</section>
+
+<section class="card reflection">
+<h2>I. Refleksi 3–2–1</h2>
+<b>3 hal yang saya pahami:</b>
+<ol><li>String digunakan untuk menyimpan teks.</li><li>Number digunakan untuk menyimpan angka.</li><li><code>Number()</code> dapat mengubah String angka menjadi Number.</li></ol>
+<b>2 hal yang masih membingungkan:</b>
+<ol><li>Menangani input yang bukan angka.</li><li>Perbedaan penggunaan <code>Number()</code> dan <code>parseInt()</code>.</li></ol>
+<b>1 hal yang ingin saya coba pada program berikutnya:</b>
+<p>Membuat program kasir sederhana dengan beberapa barang dan menghitung total belanja secara otomatis.</p>
+</section>
+
+<section class="card">
+<h2>J. Penilaian Diri</h2>
+<table><tr><th>Pernyataan</th><th>Penilaian</th></tr>
+<tr><td>Saya dapat membedakan String dan Number.</td><td>Ya</td></tr>
+<tr><td>Saya memahami prompt() menghasilkan String.</td><td>Ya</td></tr>
+<tr><td>Saya dapat menggunakan Number().</td><td>Ya</td></tr>
+<tr><td>Saya dapat menggunakan String().</td><td>Ya</td></tr>
+<tr><td>Saya dapat menemukan kesalahan tipe data.</td><td>Ya</td></tr>
+<tr><td>Saya dapat membuat program input dan hitung sederhana.</td><td>Ya</td></tr></table>
+<p class="small">Penilaian diri diisi berdasarkan pemahaman dan hasil latihan pada halaman ini.</p>
+</section>
+
+<section class="card">
+<h2>K. Rubrik Penilaian Praktik</h2>
+<table><tr><th>Aspek</th><th>Target hasil pengerjaan</th></tr>
+<tr><td>Tipe data</td><td>Dapat menjelaskan dan membedakan String dan Number dengan contoh.</td></tr>
+<tr><td>Konversi</td><td>Menggunakan Number() dengan tepat pada input.</td></tr>
+<tr><td>Program</td><td>Program berjalan dan menghasilkan perhitungan yang benar.</td></tr>
+<tr><td>Pemecahan masalah</td><td>Dapat menemukan penyebab kesalahan tipe data dan memperbaikinya.</td></tr></table>
+</section>
+<footer>LKPD JavaScript — String, Number, dan Konversi Data<br>Rizki Putra Hidayat · SMKN 1 Garut</footer>
+</main>
+<script>
+function show(id,text){document.getElementById(id).textContent=text}
+function runConcat(){let a="10",b="20";show("concatOut","Output console:\\n"+(a+b))}
+function runType(){let nama="Asep",umur=16;show("typeOut","Output console:\\n"+typeof nama+"\\n"+typeof umur)}
+function runConvert(){let a="10",b="20",hasil=Number(a)+Number(b);show("convertOut","Output console:\\n"+hasil)}
+function rupiah(n){return new Intl.NumberFormat("id-ID").format(n)}
+function runCashier(){let h=Number(document.getElementById("harga").value),j=Number(document.getElementById("jumlah").value);if(!Number.isFinite(h)||!Number.isFinite(j)||h<0||j<0){show("cashOut","Masukkan angka yang valid.");return}show("cashOut","Output console:\\nTotal belanja = Rp"+rupiah(h*j))}
+function runAverage(){let t=Number(document.getElementById("tugas").value),u=Number(document.getElementById("uts").value),a=Number(document.getElementById("uas").value);if(![t,u,a].every(Number.isFinite)){show("avgOut","Masukkan nilai yang valid.");return}show("avgOut","Output console:\\nRata-rata nilai = "+((t+u+a)/3))}
+</script>
+</body>
+</html>
